@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial, sans-serif;overflow:hidden}
+
+/* CANVAS */
+canvas{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+z-index:0;
+pointer-events:none;
+}
+
+/* SECTIONS */
+section{
+width:100vw;height:100vh;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+position:relative;
+z-index:2;
+}
+
+/* BUTTON */
+button{
+padding:12px 26px;
+font-size:16px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+margin-top:20px;
+}
+
+/* PAGE 1 */
+#page1{
+display:flex;
+background:#8b0000;
+color:white;
+}
+
+/* PAGE 2 */
+#page2{
+background:white;
+color:black;
+}
+
+/* TABLE + CAKE */
+.table{
+width:300px;
+height:30px;
+background:#b30000;
+margin-top:20px;
+border-radius:5px;
+}
+
+.cake{
+font-size:80px;
+margin-top:-60px;
+}
+
+.candles{
+font-size:40px;
+animation:flicker .4s infinite alternate;
+}
+
+@keyframes flicker{
+from{opacity:1;transform:translateY(0)}
+to{opacity:.6;transform:translateY(-6px)}
+}
+
+/* PAGE 3 */
+#page3{
+background:linear-gradient(#000,#1c1c1c);
+color:white;
+padding:30px;
+}
+</style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+
+<!-- PAGE 1 -->
+<section id="page1">
+<h1 id="birthdayText" style="display:none;">
+Happy Birthday Hira Rasheed ✨🤍
+</h1>
+<button id="celebrateBtn" style="display:none;" onclick="openCake()">Click to Celebrate</button>
+</section>
+
+<!-- PAGE 2 -->
+<section id="page2">
+<h1>Happy Birthday ✨</h1>
+<div class="candles">🕯️ 🕯️ 🕯️</div>
+<div class="cake">🎂</div>
+<div class="table"></div>
+<button onclick="openMessage()">Blow the Candles</button>
+</section>
+
+<!-- PAGE 3 -->
+<section id="page3">
+<h1>For You 🤍</h1>
+<p style="max-width:700px;font-size:20px;margin-top:20px;">
+May your life always be filled with light, peace and joy ✨  
+May every candle you blow bring a new reason to smile 🤍  
+Happy Birthday, you truly are special.
+</p>
+</section>
+
+<script>
+/* SECTIONS */
+const p1 = document.getElementById("page1");
+const p2 = document.getElementById("page2");
+const p3 = document.getElementById("page3");
+p1.style.display="flex";
+
+/* TEXT + BUTTON */
+const text = document.getElementById("birthdayText");
+const btn = document.getElementById("celebrateBtn");
+
+/* FIREWORKS */
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+let particles=[];
+let fireworksActive=true;
+
+function firework(){
+if(!fireworksActive) return;
+for(let i=0;i<100;i++){
+particles.push({
+x:canvas.width/2,
+y:canvas.height,
+vx:(Math.random()-0.5)*12,
+vy:-Math.random()*12,
+life:80
+});
+}
+}
+
+setInterval(firework,700);
+
+function animate(){
+ctx.fillStyle="rgba(139,0,0,0.25)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+particles.forEach((p,i)=>{
+p.x+=p.vx;
+p.y+=p.vy;
+p.vy+=0.15;
+p.life--;
+ctx.fillStyle="gold";
+ctx.fillRect(p.x,p.y,3,3);
+if(p.life<=0) particles.splice(i,1);
+});
+requestAnimationFrame(animate);
+}
+animate();
+
+/* AFTER 10 SECONDS */
+setTimeout(()=>{
+text.style.display="block";
+fireworksActive=false;
+setTimeout(()=>btn.style.display="inline-block",1000);
+},10000);
+
+/* PAGE CHANGES */
+function openCake(){
+canvas.style.display="none";
+p1.style.display="none";
+p2.style.display="flex";
+}
+
+function openMessage(){
+p2.style.display="none";
+p3.style.display="flex";
+}
+
+/* RESIZE */
+window.addEventListener("resize",()=>{
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+});
+</script>
+
+</body>
+</html>
